@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "read2me-epub-normalizer"
+version = "0.1.0"
+description = "Standalone EPUB normalization core and CLI for Read2Me ingestion."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "lxml>=5.0",
+]
+
+[project.scripts]
+read2me-epub-normalize = "cli:main"
+read2me-epub-normalize-gui = "ui:main"
+
+[tool.setuptools]
+py-modules = ["cli", "config", "normalizer", "ui"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
