@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://read2me.local/schemas/epub-normalization-report.schema.json",
+  "title": "Read2Me EPUB Normalization Report",
+  "type": "object",
+  "required": [
+    "success",
+    "input_path",
+    "output_path",
+    "mode",
+    "issues",
+    "actions",
+    "corrections",
+    "file_summaries",
+    "fatal_errors",
+    "statistics",
+    "started_at",
+    "completed_at"
+  ],
+  "properties": {
+    "success": { "type": "boolean" },
+    "input_path": { "type": "string" },
+    "output_path": { "type": ["string", "null"] },
+    "mode": { "enum": ["strict", "permissive"] },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "corrections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/correction" }
+    },
+    "file_summaries": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/file_summary" }
+    },
+    "fatal_errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "statistics": { "type": "object" },
+    "started_at": { "type": "string" },
+    "completed_at": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "required": ["issue_id", "rule_id", "severity", "message", "auto_fixed", "review_required"],
+      "properties": {
+        "issue_id": { "type": "string" },
+        "rule_id": { "type": "string" },
+        "severity": { "enum": ["info", "warning", "error", "fatal"] },
+        "message": { "type": "string" },
+        "file_path": { "type": ["string", "null"] },
+        "logical_location": { "type": ["string", "null"] },
+        "evidence": { "type": ["string", "null"] },
+        "auto_fixed": { "type": "boolean" },
+        "review_required": { "type": "boolean" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["action_id", "rule_id", "message", "risk"],
+      "properties": {
+        "action_id": { "type": "string" },
+        "rule_id": { "type": "string" },
+        "message": { "type": "string" },
+        "file_path": { "type": ["string", "null"] },
+        "risk": { "enum": ["lossless", "low_risk", "review_required"] }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "required": [
+        "correction_id",
+        "rule_id",
+        "file_path",
+        "before",
+        "after",
+        "confidence",
+        "applied",
+        "review_required",
+        "reason"
+      ],
+      "properties": {
+        "correction_id": { "type": "string" },
+        "rule_id": { "type": "string" },
+        "file_path": { "type": "string" },
+        "before": { "type": "string" },
+        "after": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "applied": { "type": "boolean" },
+        "review_required": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "context": { "type": ["string", "null"] }
+      }
+    },
+    "file_summary": {
+      "type": "object",
+      "required": ["file_path", "changed", "issues", "actions", "text_chars", "paragraphs"],
+      "properties": {
+        "file_path": { "type": "string" },
+        "media_type": { "type": ["string", "null"] },
+        "changed": { "type": "boolean" },
+        "issues": { "type": "integer" },
+        "actions": { "type": "integer" },
+        "text_chars": { "type": "integer" },
+        "paragraphs": { "type": "integer" }
+      }
+    }
+  }
+}
